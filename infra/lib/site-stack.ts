@@ -87,12 +87,12 @@ export class SiteStack extends Stack {
     const distributionIdParam = `${ssmPrefix}/DISTRIBUTION_ID`;
 
     const common: Partial<nodejs.NodejsFunctionProps> = {
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_26_X,
       architecture: lambda.Architecture.ARM_64,
       memorySize: 512,
       projectRoot: ROOT,
       depsLockFilePath: path.join(ROOT, 'package-lock.json'),
-      bundling: { minify: true, target: 'node22', externalModules: ['@aws-sdk/*'] },
+      bundling: { minify: true, target: 'node26', externalModules: ['@aws-sdk/*'] },
       environment: {
         DATA_BUCKET: dataBucket.bucketName,
         SSM_PREFIX: ssmPrefix,
