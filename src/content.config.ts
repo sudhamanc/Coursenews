@@ -54,6 +54,16 @@ const articles = defineCollection({
       .default([]),
     tags: z.array(z.string()).default([]),
     /**
+     * Introductory features this one builds on, as article ids
+     * (`<section>/<file>`), each with a line on what to take from it. Renders
+     * a "Start with the basics" panel here and, without touching the other
+     * file, a "Go deeper" panel on each feature named. The build fails on an
+     * id that does not exist.
+     */
+    foundations: z
+      .array(z.object({ article: z.string(), note: z.string() }))
+      .default([]),
+    /**
      * The public work a feature summarizes, for articles written from an
      * outside source rather than the section's own material. Renders a
      * "Read the original" link under the byline and an attribution card at the

@@ -1,0 +1,31 @@
+---
+import type { RelatedFeature } from '../lib/foundations';
+
+interface Props {
+  /** Unique on the page; labels the panel for assistive tech. */
+  id: string;
+  heading: string;
+  intro: string;
+  items: RelatedFeature[];
+}
+
+const { id, heading, intro, items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <aside class="related" aria-labelledby={id}>
+      <span class="flag" id={id}>{heading}</span>
+      <p class="related__intro u-sans">{intro}</p>
+      <ul class="related__list">
+        {items.map((i) => (
+          <li>
+            <span class="related__desk u-sans">{i.desk}</span>
+            <a class="related__title" href={i.href}>{i.title}</a>
+            <span class="related__note">{i.note}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}

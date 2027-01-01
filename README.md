@@ -10,7 +10,7 @@ link to, and an **ecosystem** wire
 tracking model releases, protocol versions, libraries, and design patterns. The
 last 30 days of editions stay browsable.
 
-It ships with seven sections of AI and machine-learning explainers, but it's built to
+It ships with nine sections of AI and machine-learning explainers, but it's built to
 be reused: point it at your own PDFs, edit one config file, and you have your own edition.
 
 ---
@@ -571,6 +571,23 @@ overwrite existing text).
 4. Author `src/content/articles/<slug>/*.md`.
 
 The new desk, its section front, and its feature pages appear on the next build.
+
+### Link an advanced feature to its basics
+
+When a topic is covered twice, keep both features and connect them. In the
+**advanced** article's frontmatter, name the introductory ones:
+
+```yaml
+foundations:
+  - article: ml-essentials/linear-regression
+    note: "The model, its error, and the bias–variance tradeoff."
+```
+
+That renders a *Start with the basics* panel on the advanced feature and, with no
+edit to the other file, a *Go deeper* panel on the introductory one
+([`src/lib/foundations.ts`](src/lib/foundations.ts)). Section fronts in the same nav
+group also gain *Builds on* / *Continues in* links. An id that does not exist fails
+the build.
 
 ## Local development
 

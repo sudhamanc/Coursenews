@@ -766,6 +766,61 @@ img {
   margin-bottom: 0.75rem;
 }
 
+/* "Start with the basics" / "Go deeper" panels (see src/lib/foundations.ts). */
+.related {
+  margin: 0 0 1.8rem;
+  padding: 1rem 1.15rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent-2);
+}
+.article__body > * + .related {
+  margin: 2.2rem 0 0;
+}
+.article__body .related__intro {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.article__body .related__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.article__body .related__list li {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+.article__body .related__list li:last-child {
+  padding-bottom: 0;
+}
+.related__desk,
+.related__title,
+.related__note {
+  display: block;
+}
+.related__desk {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.related__title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.related__note {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.section-path {
+  margin: 0.25rem 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* The feature page uses a wider shell than the narrow default article measure. */
 .feature {
   max-width: 1180px;
@@ -921,6 +976,9 @@ img {
   overflow-x: auto;
   overflow-y: hidden;
   vertical-align: middle;
+  /* A subscript overhangs its box by a pixel or two, which is enough to draw a
+     scrollbar under a lone symbol when the OS always shows them. */
+  scrollbar-width: none;
 }
 /* Don't regress display math, which has its own scroller below. */
 .article__body .katex-display > .katex {
@@ -993,6 +1051,9 @@ img {
    None existed before, so the first authored markdown table would have
    rendered unstyled and pushed the page sideways. The rehype plugin wraps
    these in .figscroll too. */
+.article__body > .figscroll {
+  margin: 1.25rem 0;
+}
 .article__body table {
   border-collapse: collapse;
   width: 100%;

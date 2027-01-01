@@ -59,6 +59,15 @@
       "blurb": "The core machine-learning toolkit, end to end — from regression and decision trees to clustering, neural networks, and calibrated predictions."
     },
     {
+      "slug": "advanced-ml",
+      "title": "Advanced Machine Learning",
+      "shortTitle": "Advanced ML",
+      "dir": "AdvancedML",
+      "group": "ml",
+      "tagline": "The derivations: PCA, gradients, likelihood, and the SVM dual",
+      "blurb": "The essentials again, this time from the inside — each method derived, worked by hand on small data, and pushed until it breaks."
+    },
+    {
       "slug": "deep-learning",
       "title": "Deep Learning",
       "shortTitle": "Deep Learning",

@@ -2,7 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import Newspaper from '../../../layouts/Newspaper.astro';
 import ConceptChat from '../../../components/ConceptChat.astro';
+import RelatedFeatures from '../../../components/RelatedFeatures.astro';
 import { COURSE_BY_SLUG, displayId } from '../../../lib/courses';
+import { deeperThan, foundationsOf } from '../../../lib/foundations';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles');
@@ -17,7 +19,10 @@ const section = COURSE_BY_SLUG[entry.data.course];
 const { Content } = await render(entry);
 
 // Sibling articles for prev/next navigation within the section.
-const siblings = (await getCollection('articles'))
+const all = await getCollection('articles');
+const foundations = foundationsOf(entry, all);
+const deeper = deeperThan(entry, all);
+const siblings = all
   .filter((a) => a.data.course === entry.data.course)
   .sort((a, b) => a.data.order - b.data.order);
 const idx = siblings.findIndex((a) => a.id === entry.id);
@@ -88,7 +93,21 @@ const source = entry.data.source;
 
       <div class="feature__grid">
         <div class="article__body">
+          <RelatedFeatures
+            id="foundations-title"
+            heading="Start with the basics"
+            intro="This feature derives what these introduce. If the topic is new, read them first."
+            items={foundations}
+          />
+
           <Content />
+
+          <RelatedFeatures
+            id="deeper-title"
+            heading="Go deeper"
+            intro="The same ideas, derived and worked through by hand."
+            items={deeper}
+          />
 
           {
             source && (

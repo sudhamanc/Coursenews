@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Newspaper from '../../layouts/Newspaper.astro';
 import CanonMap from '../../components/CanonMap.astro';
 import { COURSES, displayId } from '../../lib/courses';
+import { relatedSections } from '../../lib/foundations';
 
 export async function getStaticPaths() {
   return COURSES.map((section) => ({
@@ -16,7 +17,10 @@ const { section } = Astro.props;
 // The Foundational Papers desk opens with a lineage map of all its papers.
 const isCanon = section.slug === 'llm-canon';
 
-const articles = (await getCollection('articles'))
+const all = await getCollection('articles');
+const { buildsOn, continuesIn } = relatedSections(section, all);
+
+const articles = all
   .filter((a) => a.data.course === section.slug)
   .sort((a, b) => a.data.order - b.data.order);
 
@@ -59,6 +63,24 @@ const [lead, ...rest] = unshelved;
     <span class="flag">{section.shortTitle} Desk</span>
     <h2 class="headline headline--xl">{section.title}</h2>
     <p class="deck">{section.blurb}</p>
+    {
+      [
+        { label: 'Builds on', sections: buildsOn },
+        { label: 'Continues in', sections: continuesIn },
+      ]
+        .filter((r) => r.sections.length > 0)
+        .map((r) => (
+          <p class="section-path u-sans">
+            {r.label}{' '}
+            {r.sections.map((s, i) => (
+              <>
+                {i > 0 ? ', ' : ''}
+                <a href={`/sections/${s.slug}`}>{s.title}</a>
+              </>
+            ))}
+          </p>
+        ))
+    }
     <hr class="rule rule--thin" />
 
     {isCanon && <CanonMap />}
